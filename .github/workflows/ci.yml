@@ -15,14 +15,14 @@ jobs:
             mysql:
                 image: mysql:8
                 env:
-                    MYSQL_ROOT_PASSWORD: ${{secrets.DB_PASSWORD}}
+                    MYSQL_ROOT_PASSWORD: ci-only-password
                     MYSQL_DATABASE: empresa
                 ports:
                     - 3306:3306
                 options: >-
                     --health-cmd="mysqladmin ping"
-                    --health-intervall=10s
-                    --health-timeout-5s
+                    --health-interval=10s
+                    --health-timeout=5s
                     --health-retries=5
 
         steps:
@@ -40,6 +40,6 @@ jobs:
         env:
             DB_HOST: 127.0.0.1
             DB_USER: root
-            DB_PASSWORD: ${{secrets.DB_PASSWORD}}
-            DB_NAME: express
+            DB_PASSWORD: ci-only-password
+            DB_NAME: empresa
 
