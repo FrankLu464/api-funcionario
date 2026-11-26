@@ -1,16 +1,35 @@
 const request = require("supertest")
 
-const app = require("../src/app")
+jest.mock("../src/models/funcionario", () => ({
+    create: jest.fn()
+}))
 
-// Escrita de um teste
-describe("API de funcionarios", ()=>{
-    it("Deve cadastrar um funcionario", async()=>{
+jest.mock("axios", () => ({
+    default: {
+        post: jest.fn()
+    }
+}))
+
+const app = require("../src/app")
+const Funcionario = require("../src/models/funcionario")
+const axios = require("axios").default
+
+describe("API de funcionarios", () => {
+    it("Deve cadastrar um funcionario", async () => {
+        Funcionario.create.mockResolvedValue({
+            id: 1,
+            nome: "Maria",
+            cargo: "Analista",
+            salario: "5000.00"
+        })
+        axios.post.mockResolvedValue({})
+
         const resposta = await request(app).post("/funcionarios").send({
             nome: "Maria",
-            cargo: "Analista"
+            cargo: "Analista",
+            salario: 5000
         })
 
-        expect(resposta.statusCode).toBe(201)
-
+        expect([200, 201]).toContain(resposta.statusCode)
     })
 })

@@ -12,5 +12,6 @@ require("dotenv").config()
             logging:false
         }
     )
+    
 
     module.exports = sequelize
